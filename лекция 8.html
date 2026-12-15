@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Интерактивный конспект курса веб-разработки: 11 лекций, план развития на 90 дней с трекером прогресса.">
+<title>Курс веб-разработки · лекции и план на 90 дней</title>
+<style>
+:root{
+--ink:#070b16;--ink2:#0b1122;--surface:#101a31;--surface2:#16223d;
+--line:#26375c;--line2:#33487a;
+--cyan:#00e5ff;--blue:#4d7cff;--magenta:#ff2d95;--lime:#a3ff12;--amber:#ffb020;
+--text:#eef3ff;--muted:#9aa7c7;--dim:#6c7a9e;
+--grad:linear-gradient(120deg,var(--cyan),var(--blue) 38%,var(--magenta) 72%,var(--amber));
+--r-lg:20px;--r-md:14px;--r-sm:10px;
+--mono:"JetBrains Mono","Fira Code",Consolas,monospace;
+--sans:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;
+--nav-h:70px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--nav-h) + 14px)}
+body{font-family:var(--sans);background:var(--ink);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+::selection{background:var(--magenta);color:#fff}
+::-webkit-scrollbar{width:11px}
+::-webkit-scrollbar-track{background:var(--ink2)}
+::-webkit-scrollbar-thumb{background:linear-gradient(var(--blue),var(--magenta));border-radius:99px;border:3px solid var(--ink2)}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+code,pre{font-family:var(--mono)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+.bg{position:fixed;inset:0;z-index:-2;background:
+radial-gradient(60% 50% at 12% 8%,rgba(0,229,255,.14),transparent 60%),
+radial-gradient(50% 45% at 88% 18%,rgba(255,45,149,.12),transparent 60%),
+radial-gradient(55% 55% at 50% 92%,rgba(163,255,18,.08),transparent 62%),
+linear-gradient(180deg,var(--ink),var(--ink2) 55%,var(--ink))}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+header.nav{position:sticky;top:0;z-index:50;background:rgba(7,11,22,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
+.nav-row{height:var(--nav-h);display:flex;align-items:center;gap:16px;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none}
+.brand-mark{width:40px;height:40px;border-radius:12px;background:var(--grad);color:#06101c;font-weight:900;display:grid;place-items:center;font-size:1.05rem}
+.brand-text b{display:block;font-size:.95rem;letter-spacing:.02em}
+.brand-text span{display:block;font-size:.72rem;color:var(--muted)}
+.nav-links{display:flex;align-items:center;gap:6px}
+.nav-links a{padding:9px 14px;border-radius:10px;text-decoration:none;color:var(--muted);font-weight:650;font-size:.9rem;transition:.2s}
+.nav-links a:hover{color:var(--text);background:rgba(22,34,61,.7)}
+.nav-cta{color:#06101c !important;background:var(--grad);font-weight:800 !important}
+.menu-btn{display:none;width:44px;height:44px;border:1px solid var(--line2);border-radius:12px;background:rgba(7,11,22,.5);position:relative}
+.menu-btn span,.menu-btn span::before,.menu-btn span::after{content:"";position:absolute;left:11px;right:11px;height:2px;background:var(--text);border-radius:2px;transition:.25s}
+.menu-btn span{top:21px}
+.menu-btn span::before{top:-6px;left:0;right:0}
+.menu-btn span::after{top:6px;left:0;right:0}
+.menu-btn[aria-expanded="true"] span{background:transparent}
+.menu-btn[aria-expanded="true"] span::before{top:0;transform:rotate(45deg)}
+.menu-btn[aria-expanded="true"] span::after{top:0;transform:rotate(-45deg)}
+.progress-line{position:absolute;left:0;bottom:-1px;height:2px;background:var(--grad);width:0%}
+
+section{padding:clamp(56px,8vw,100px) 0}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:14px}
+.eyebrow::before{content:"";width:26px;height:2px;background:var(--grad);border-radius:2px}
+h1{font-size:clamp(2.3rem,5.6vw,4.2rem);font-weight:900;line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:850;line-height:1.15;letter-spacing:-.02em;margin-bottom:12px}
+.lead{font-size:clamp(1rem,1.5vw,1.15rem);color:var(--muted);max-width:760px}
+.grad-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+.hero{min-height:calc(88vh - var(--nav-h));display:flex;align-items:center}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-flex;align-items:center;gap:9px;padding:13px 24px;border-radius:12px;border:1px solid transparent;text-decoration:none;font-weight:750;font-size:.95rem;transition:transform .15s,box-shadow .2s}
+.btn-primary{color:#06101c;background:var(--grad);box-shadow:0 8px 30px rgba(0,229,255,.18)}
+.btn-primary:hover{transform:translateY(-2px)}
+.btn-ghost{color:var(--text);border-color:var(--line2);background:rgba(7,11,22,.4)}
+.btn-ghost:hover{border-color:var(--cyan)}
+.hero-stats{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
+.stat{background:rgba(7,11,22,.5);border:1px solid var(--line);border-radius:var(--r-md);padding:14px 20px}
+.stat b{display:block;font-size:1.6rem;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:.8rem;color:var(--muted)}
+
+.card{background:linear-gradient(160deg,rgba(22,34,61,.78),rgba(13,20,38,.86));border:1px solid var(--line);border-radius:var(--r-lg);padding:24px}
+
+details.lecture{background:linear-gradient(160deg,rgba(22,34,61,.6),rgba(13,20,38,.8));border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:14px;overflow:hidden;transition:border-color .25s}
+details.lecture:hover{border-color:var(--line2)}
+details.lecture[open]{border-color:var(--cyan);box-shadow:0 14px 46px rgba(0,0,0,.35)}
+details.lecture summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:flex-start;padding:20px 22px;user-select:none}
+details.lecture summary::-webkit-details-marker{display:none}
+details.lecture summary::after{content:"+";margin-left:auto;flex:0 0 auto;width:34px;height:34px;border-radius:10px;border:1px solid var(--line2);display:grid;place-items:center;font-weight:900;color:var(--cyan);font-size:1.15rem;transition:.25s}
+details.lecture[open] summary::after{content:"−";background:var(--grad);color:#06101c;border-color:transparent;transform:rotate(180deg)}
+.lec-num{flex:0 0 auto;width:48px;height:48px;border-radius:13px;background:var(--grad);color:#06101c;font-weight:900;display:grid;place-items:center;font-size:1.05rem}
+.lec-main{flex:1;min-width:0}
+.lec-main b{display:block;font-size:1.05rem;line-height:1.3}
+.lec-main small{display:block;color:var(--muted);font-size:.85rem;margin-top:3px}
+.lec-tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:9px}
+.lec-tags i{font-style:normal;padding:3px 9px;border-radius:7px;border:1px solid var(--line2);background:rgba(7,11,22,.5);font-size:.72rem;color:#cfe0ff;font-family:var(--mono)}
+.lec-date{flex:0 0 auto;font-family:var(--mono);font-size:.74rem;color:var(--dim);padding-top:4px}
+.lecture-body{padding:6px 24px 26px;border-top:1px solid var(--line);animation:fade .35s}
+@keyframes fade{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.lecture-body h3{font-size:1.12rem;font-weight:800;margin:26px 0 10px;color:var(--text)}
+.lecture-body h3:first-child{margin-top:14px}
+.lecture-body p{color:#cfe0ff;font-size:.95rem;margin:10px 0}
+.lecture-body ul,.lecture-body ol{margin:10px 0 10px 22px;color:#cfe0ff;font-size:.95rem;display:flex;flex-direction:column;gap:7px}
+.lecture-body li{padding-left:4px}
+.lecture-body code{background:rgba(7,11,22,.65);border:1px solid var(--line);padding:2px 7px;border-radius:6px;font-size:.84em;color:var(--lime)}
+.lecture-body b{color:var(--text)}
+
+.twrap{overflow-x:auto;margin:14px 0;border:1px solid var(--line);border-radius:var(--r-md)}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:520px}
+th{background:rgba(22,34,61,.85);text-align:left;padding:11px 14px;font-size:.76rem;text-transform:uppercase;letter-spacing:.06em;color:var(--cyan);border-bottom:1px solid var(--line2)}
+td{padding:11px 14px;border-bottom:1px solid var(--line);color:#cfe0ff;vertical-align:top}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(0,229,255,.04)}
+
+.code{margin:14px 0;border:1px solid var(--line);border-radius:var(--r-md);overflow:hidden;background:#060a14}
+.code-bar{display:flex;justify-content:space-between;align-items:center;padding:9px 14px;background:rgba(22,34,61,.8);border-bottom:1px solid var(--line)}
+.code-bar span{font-family:var(--mono);font-size:.74rem;color:var(--dim);text-transform:uppercase;letter-spacing:.08em}
+.copy{border:1px solid var(--line2);background:transparent;border-radius:8px;padding:4px 11px;font-size:.72rem;color:var(--muted);transition:.2s}
+.copy:hover{color:var(--cyan);border-color:var(--cyan)}
+.copy.ok{color:var(--lime);border-color:var(--lime)}
+pre{padding:16px;overflow-x:auto;font-size:.84rem;line-height:1.6;color:#cfe0ff}
+
+.note{display:flex;gap:12px;margin:14px 0;padding:14px 16px;border-radius:var(--r-md);border:1px solid var(--line2);background:rgba(77,124,255,.08);font-size:.9rem;color:#cfe0ff}
+.note b{flex:0 0 auto;font-size:1.05rem;line-height:1.4}
+.note.warn{border-color:rgba(255,176,32,.45);background:rgba(255,176,32,.08)}
+
+.plan-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:20px}
+.phase{display:flex;flex-direction:column;gap:11px;background:linear-gradient(160deg,rgba(22,34,61,.7),rgba(13,20,38,.85));border:1px solid var(--line);border-radius:var(--r-lg);padding:20px}
+.phase-head{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.phase-num{width:38px;height:38px;border-radius:12px;background:var(--grad);color:#06101c;font-weight:900;display:grid;place-items:center;flex:0 0 auto}
+.phase-head b{font-size:.98rem;display:block}
+.phase-head small{color:var(--muted);font-size:.75rem}
+.task{display:flex;gap:11px;align-items:flex-start;background:rgba(7,11,22,.42);border:1px solid var(--line);border-radius:var(--r-sm);padding:12px;transition:.18s;cursor:pointer}
+.task:hover{border-color:var(--line2)}
+.task input{margin-top:3px;accent-color:var(--cyan);width:16px;height:16px;flex:0 0 auto}
+.task span{font-size:.84rem;line-height:1.45;color:#cfe0ff}
+.task.done{border-color:rgba(0,229,255,.35);background:rgba(0,229,255,.06)}
+.task.done span{color:var(--muted);text-decoration:line-through}
+.plan-summary{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:center}
+.plan-summary h3{margin:0}
+.plan-bar{height:14px;border-radius:99px;background:rgba(7,11,22,.7);border:1px solid var(--line);overflow:hidden;margin-top:10px}
+.plan-bar i{display:block;height:100%;background:var(--grad);width:0;transition:width .5s}
+.plan-pct{font-size:2.2rem;font-weight:900;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mini-btn{border:1px solid var(--line2);background:rgba(7,11,22,.5);border-radius:9px;padding:7px 14px;font-size:.8rem;color:var(--muted);font-weight:650;transition:.2s}
+.mini-btn:hover{color:var(--text);border-color:var(--cyan)}
+.mini-btn.accent{color:#06101c;background:var(--grad);border-color:transparent;font-weight:800}
+.plan-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;justify-content:flex-end}
+
+footer{border-top:1px solid var(--line);padding:40px 0 54px;background:rgba(7,11,22,.6);margin-top:20px}
+.footer-grid{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+.footer-grid p{color:var(--muted);font-size:.86rem}
+.footer-links{display:flex;gap:16px;flex-wrap:wrap}
+.footer-links a{color:var(--muted);text-decoration:none;font-size:.84rem}
+.footer-links a:hover{color:var(--cyan)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+@media(max-width:900px){
+.plan-grid{grid-template-columns:1fr}
+.menu-btn{display:block}
+.nav-links{position:fixed;top:var(--nav-h);left:0;right:0;flex-direction:column;align-items:stretch;gap:4px;background:rgba(7,11,22,.98);backdrop-filter:blur(20px);padding:14px;border-bottom:1px solid var(--line2);transform:translateY(-130%);transition:transform .3s ease;z-index:49}
+.nav-links.open{transform:translateY(0)}
+.nav-links a{padding:13px 16px;border-radius:11px}
+.nav-cta{text-align:center;margin-top:4px}
+.lec-date{display:none}
+.plan-summary{grid-template-columns:1fr}
+.plan-actions{justify-content:flex-start}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.001ms!important;transition-duration:.001ms!important;scroll-behavior:auto!important}}
+
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,80px);background:var(--surface2);border:1px solid var(--line2);color:var(--text);padding:12px 20px;border-radius:12px;font-size:.88rem;z-index:80;transition:transform .3s;box-shadow:0 10px 40px rgba(0,0,0,.5);max-width:90vw;text-align:center}
+.toast.show{transform:translate(-50%,0)}
+.to-top{position:fixed;right:22px;bottom:22px;width:46px;height:46px;border-radius:14px;border:1px solid var(--line2);background:rgba(7,11,22,.85);color:var(--cyan);font-size:1.2rem;z-index:60;opacity:0;pointer-events:none;transition:.25s}
+.to-top.show{opacity:1;pointer-events:auto}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav">
+  <div class="wrap nav-row">
+    <a class="brand" href="#top" aria-label="На главную">
+      <span class="brand-mark">FR</span>
+      <span class="brand-text"><b>ВЕБ-РАЗРАБОТКА</b><span>конспекты курса · осень 2026</span></span>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="navLinks" aria-label="Открыть меню"><span></span></button>
+    <nav class="nav-links" id="navLinks" aria-label="Разделы сайта">
+      <a href="#lectures">Лекции</a>
+      <a href="#plan">План 90 дней</a>
+      <a class="nav-cta" href="#lectures">Начать учиться</a>
+    </nav>
+  </div>
+  <div class="progress-line" id="progressLine"></div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-label="О курсе">
+    <div class="wrap">
+      <span class="eyebrow">Весь курс · один файл</span>
+      <h1>Кем стать во <span class="grad-text">фронтенде</span> и как туда добраться</h1>
+      <p class="lead">Одиннадцать конспектов курса: от основ HTML до компонентов интерфейса и карьеры. Нажмите на лекцию — она раскроется целиком. Внизу — план развития на 90 дней с отметками прогресса.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#lectures">Открыть лекции <span aria-hidden="true">→</span></a>
+        <a class="btn btn-ghost" href="#plan">План на 90 дней</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><b>11</b><span>лекций под рукой</span></div>
+        <div class="stat"><b>90</b><span>дней до портфолио</span></div>
+        <div class="stat"><b>3</b><span>этапа развития</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="lectures" aria-label="Лекции курса">
+    <div class="wrap">
+      <span class="eyebrow">Конспекты · сентябрь — ноябрь 2026</span>
+      <h2>Лекции курса</h2>
+      <p class="lead">Каждая лекция раскрывается кликом. Опечатки из расшифровок исправлены, код проверен. Внутри блоков кода работает кнопка «Скопировать».</p>
+      <div style="display:flex;gap:10px;margin:18px 0 22px;flex-wrap:wrap">
+        <button class="mini-btn" id="openAll" type="button">Открыть все лекции</button>
+        <button class="mini-btn" id="closeAll" type="button">Свернуть все</button>
+      </div>
+      <details class="lecture" id="lecture-0"><summary><span class="lec-num">01</span><span class="lec-main"><b>Основы HTML: структура и текстовые теги</b><small>Скелет страницы, одиночные теги, вложенность, блочные и строчные элементы, текстовые теги.</small><span class="lec-tags"><i>Структура документа</i><i>Вложенность</i><i>Блочные и строчные</i><i>Текстовые теги</i></span></span><span class="lec-date">04.09.2026</span></summary><div class="lecture-body">
+<h3>Структура документа</h3>
+<p>Каждая страница начинается со «скелета». Это не формальность: без правильного скелета браузер не поймёт, как показать сайт.</p>
+<div class="twrap"><table><thead><tr><th>Элемент</th><th>Назначение</th></tr></thead><tbody><tr><td><code>&lt;!DOCTYPE html&gt;</code></td><td>Объявляет современный стандарт. Всегда первая строка.</td></tr><tr><td><code>&lt;html lang="ru"&gt;</code></td><td>Корневой элемент; <code>lang</code> помогает поисковикам и скринридерам.</td></tr><tr><td><code>&lt;head&gt;</code></td><td>Служебная информация: кодировка, заголовок, стили. Пользователю не видна.</td></tr><tr><td><code>&lt;meta charset="UTF-8"&gt;</code></td><td>Кодировка. Без неё вместо кириллицы будут «кракозябры».</td></tr><tr><td><code>&lt;meta name="viewport"&gt;</code></td><td>Корректное отображение на мобильных устройствах.</td></tr><tr><td><code>&lt;title&gt;</code></td><td>Текст во вкладке браузера и в результатах поиска.</td></tr><tr><td><code>&lt;body&gt;</code></td><td>Всё видимое содержимое страницы.</td></tr></tbody></table></div>
+<h3>Одиночные (пустые) теги</h3>
+<p>У них нет закрывающего тега: <code>&lt;br&gt;</code>, <code>&lt;hr&gt;</code>, <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;link&gt;</code>.</p>
+
+<h3>Правила вложенности</h3>
+<div class="code"><div class="code-bar"><span>html</span><button class="copy" type="button">Скопировать</button></div><pre><code>&lt;p&gt;&lt;strong&gt;Жирный и &lt;em&gt;курсив&lt;/em&gt;&lt;/strong&gt;&lt;/p&gt;          &lt;!-- правильно --&gt;
+&lt;p&gt;&lt;strong&gt;Жирный и &lt;em&gt;курсив&lt;/strong&gt;&lt;/em&gt;&lt;/p&gt;  &lt;!-- неправильно --&gt;</code></pre></div>
+<p>Теги закрываются в обратном порядке: последний открытый — первый закрытый.</p>
+
+<h3>Блочные и строчные элементы</h3>
+<div class="twrap"><table><thead><tr><th>Тип</th><th>Поведение</th></tr></thead><tbody><tr><td>Блочные</td><td>Занимают всю ширину, начинаются с новой строки.</td></tr><tr><td>Строчные</td><td>Занимают только ширину содержимого, живут в потоке текста.</td></tr></tbody></table></div>
+<p>Универсальные «контейнеры без смысла»: <code>&lt;div&gt;</code> — блочный контейнер для группировки и стилей, <code>&lt;span&gt;</code> — строчный.</p>
+
+<h3>Атрибуты картинки</h3>
+<ul>
+<li><code>src</code> — путь к файлу;</li>
+<li><code>alt</code> — <b>обязательный</b> альтернативный текст: показывается, если картинка не загрузилась, и озвучивается скринридером;</li>
+<li><code>width</code> / <code>height</code> — размер в пикселях.</li>
+</ul>
+
+<h3>Текстовые теги</h3>
+<div class="twrap"><table><thead><tr><th>Тег</th><th>Назначение</th></tr></thead><tbody><tr><td><code>&lt;h1&gt;…&lt;h4&gt;</code></td><td>Заголовки разных уровней: название сайта, раздел, подраздел.</td></tr><tr><td><code>&lt;p&gt;</code></td><td>Абзац. Браузер сам добавляет отступы вокруг него.</td></tr><tr><td><code>&lt;br&gt;</code></td><td>Перенос строки внутри текста.</td></tr><tr><td><code>&lt;hr&gt;</code></td><td>Горизонтальная разделительная линия.</td></tr><tr><td><code>&lt;b&gt;</code> и <code>&lt;strong&gt;</code></td><td>Жирный — визуально; <code>strong</code> — важный, смысловое выделение.</td></tr><tr><td><code>&lt;i&gt;</code> и <code>&lt;em&gt;</code></td><td>Курсив — визуально; <code>em</code> — акцент, смысловое выделение.</td></tr><tr><td><code>&lt;mark&gt;</code></td><td>Выделение маркером.</td></tr><tr><td><code>&lt;del&gt;</code> / <code>&lt;ins&gt;</code></td><td>Зачёркнутый (удалённый) / вставленный текст.</td></tr><tr><td><code>&lt;sub&gt;</code> / <code>&lt;sup&gt;</code></td><td>Нижний и верхний индекс: H₂O, x².</td></tr><tr><td><code>&lt;code&gt;</code></td><td>Фрагмент кода внутри строки.</td></tr><tr><td><code>&lt;pre&gt;</code></td><td>Предварительно отформатированный текст с сохранением пробелов.</td></tr><tr><td><code>&lt;blockquote&gt;</code> / <code>&lt;q&gt;</code></td><td>Длинная цитата с указанием источника / короткая строчная цитата.</td></tr></tbody></table></div><div class="note tip"><b>💡</b><div>Разница между <code>&lt;b&gt;</code> и <code>&lt;strong&gt;</code> (как и <code>&lt;i&gt;</code>/<code>&lt;em&gt;</code>) — не в картинке, а в смысле: <code>strong</code> и <code>em</code> сообщают браузеру и скринридеру, что текст <i>важен</i>. Размер шрифта заголовков регулируем только в CSS.</div></div></div></details><details class="lecture" id="lecture-1"><summary><span class="lec-num">02</span><span class="lec-main"><b>Практика: страница-портфолио</b><small>Собираем первый настоящий сайт: шапка, секции с якорями, форма, подвал.</small><span class="lec-tags"><i>Семантические блоки</i><i>Якоря</i><i>Форма</i></span></span><span class="lec-date">11.09.2026</span></summary><div class="lecture-body">
+<p>Лекция-практикум: собираем первый настоящий сайт — страницу-портфолио. Шаблон ниже — «каркас», к которому мы будем возвращаться всю осень.</p>
+<h3>Разбор шаблона</h3>
+<ul>
+<li><code>&lt;header&gt;</code> — шапка: навигация и главный заголовок страницы;</li>
+<li><code>&lt;main&gt;</code> — основное содержимое, внутри секции <code>&lt;section&gt;</code> с якорями (<code>id="about"</code> — по ним работают ссылки из меню);</li>
+<li><code>&lt;article&gt;</code> — самостоятельный кусок контента (карточка проекта);</li>
+<li><code>&lt;form&gt;</code> — форма обратной связи: поля со связанными <code>&lt;label&gt;</code>, обязательные поля через <code>required</code>;</li>
+<li><code>&lt;footer&gt;</code> — подвал с копирайтом.</li>
+</ul>
+<h3>Шаблон целиком</h3>
+<div class="code"><div class="code-bar"><span>index.html</span><button class="copy" type="button">Скопировать</button></div><pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;ru&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;meta name=&quot;description&quot; content=&quot;Портфолио веб-разработчика&quot;&gt;
+    &lt;title&gt;Иван Иванов — веб-разработчик&lt;/title&gt;
+    &lt;link rel=&quot;stylesheet&quot; href=&quot;css/style.css&quot;&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;!-- ШАПКА --&gt;
+    &lt;header&gt;
+        &lt;nav&gt;
+            &lt;a href=&quot;#about&quot;&gt;Обо мне&lt;/a&gt;
+            &lt;a href=&quot;#skills&quot;&gt;Навыки&lt;/a&gt;
+            &lt;a href=&quot;#projects&quot;&gt;Проекты&lt;/a&gt;
+            &lt;a href=&quot;#contacts&quot;&gt;Контакты&lt;/a&gt;
+        &lt;/nav&gt;
+        &lt;h1&gt;Иван Иванов&lt;/h1&gt;
+        &lt;p&gt;Начинающий веб-разработчик&lt;/p&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;section id=&quot;about&quot;&gt;
+            &lt;h2&gt;Обо мне&lt;/h2&gt;
+            &lt;img src=&quot;img/avatar.jpg&quot; alt=&quot;Фото Ивана Иванова&quot; width=&quot;200&quot; height=&quot;200&quot;&gt;
+            &lt;p&gt;Привет! Я изучаю &lt;strong&gt;веб-разработку&lt;/strong&gt; и создаю сайты на &lt;em&gt;HTML и CSS&lt;/em&gt;.&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;section id=&quot;skills&quot;&gt;
+            &lt;h2&gt;Навыки&lt;/h2&gt;
+            &lt;ul&gt;
+                &lt;li&gt;HTML5&lt;/li&gt;
+                &lt;li&gt;CSS3&lt;/li&gt;
+                &lt;li&gt;Основы JavaScript&lt;/li&gt;
+                &lt;li&gt;Git&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/section&gt;
+
+        &lt;section id=&quot;projects&quot;&gt;
+            &lt;h2&gt;Мои проекты&lt;/h2&gt;
+            &lt;article&gt;
+                &lt;h3&gt;Сайт кофейни&lt;/h3&gt;
+                &lt;p&gt;Лендинг с меню и формой брони.&lt;/p&gt;
+                &lt;a href=&quot;#&quot;&gt;Смотреть проект&lt;/a&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+
+        &lt;section id=&quot;contacts&quot;&gt;
+            &lt;h2&gt;Связаться со мной&lt;/h2&gt;
+            &lt;form action=&quot;#&quot; method=&quot;POST&quot;&gt;
+                &lt;label for=&quot;name&quot;&gt;Имя&lt;/label&gt;
+                &lt;input type=&quot;text&quot; id=&quot;name&quot; name=&quot;name&quot; required&gt;
+
+                &lt;label for=&quot;email&quot;&gt;E-mail&lt;/label&gt;
+                &lt;input type=&quot;email&quot; id=&quot;email&quot; name=&quot;email&quot; required&gt;
+
+                &lt;label for=&quot;msg&quot;&gt;Сообщение&lt;/label&gt;
+                &lt;textarea id=&quot;msg&quot; name=&quot;message&quot; rows=&quot;4&quot;&gt;&lt;/textarea&gt;
+
+                &lt;button type=&quot;submit&quot;&gt;Отправить&lt;/button&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;© 2026 Иван Иванов. Учебный проект.&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre></div><div class="note tip"><b>💡</b><div>Якорная навигация: ссылки <code>#about</code>, <code>#skills</code> прокручивают страницу к секциям с такими же <code>id</code>. Это работает без JavaScript — чистый HTML.</div></div></div></details><details class="lecture" id="lecture-2"><summary><span class="lec-num">03</span><span class="lec-main"><b>JavaScript: основы</b><small>Подключение скриптов, let/const, типы данных, шаблонные строки, console.log, условия.</small><span class="lec-tags"><i>let/const</i><i>Типы данных</i><i>Условия</i></span></span><span class="lec-date">18.09.2026</span></summary><div class="lecture-body">
+<p><b>JavaScript</b> — язык программирования, который выполняется в браузере и позволяет: реагировать на клики, ввод текста, прокрутку; менять HTML и CSS без перезагрузки страницы; проверять данные форм до отправки; загружать данные с сервера; создавать слайдеры, игры, графики.</p>
+<h3>«Три кита» веб-страницы</h3>
+<p>HTML — структура · CSS — оформление · JS — поведение.</p>
+<h3>Подключение скриптов</h3>
+<p>Правильный способ — внешний файл:</p>
+<div class="code"><div class="code-bar"><span>html</span><button class="copy" type="button">Скопировать</button></div><pre><code>&lt;script src=&quot;js/script.js&quot; defer&gt;&lt;/script&gt;</code></pre></div><div class="twrap"><table><thead><tr><th>Аспект</th><th>Пояснение</th></tr></thead><tbody><tr><td><code>src="js/script.js"</code></td><td>Путь к файлу со скриптом.</td></tr><tr><td><code>defer</code></td><td>Скрипт выполнится после полной загрузки HTML — элементы уже будут в DOM.</td></tr><tr><td>Место в коде</td><td>С <code>defer</code> позиция непринципиальна: <code>&lt;/body&gt;</code> или <code>&lt;head&gt;</code> — стандартные варианты.</td></tr></tbody></table></div>
+<h3>let и const</h3>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>let age = 20;        // можно менять
+age = 21;
+
+const name = &quot;Артур&quot;; // константа, менять нельзя
+// name = &quot;Курсив&quot;;   // ошибка!</code></pre></div><div class="note tip"><b>💡</b><div>Правило: всегда начинайте с <code>const</code> и переходите на <code>let</code> только если значение действительно будет меняться.</div></div>
+<h3>Типы данных</h3>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>const text = &quot;Сайн байна&quot;;      // строка
+const number = 67;              // число
+const price = 0.0000002;        // число
+const isActive = true;          // логический (true/false)
+const empty = null;             // «пустота»
+let notSet;                     // ничего не задано (undefined)
+
+const user = { name: &quot;Артур&quot;, age: 52 }; // объект
+user.name;                      // &quot;Артур&quot;
+
+const skills = [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JS&quot;];   // массив
+skills[0];                      // &quot;HTML&quot;
+skills.length;                  // 3</code></pre></div>
+<h3>Шаблонные строки</h3>
+<p>Конкатенация — сложение строк. Старый способ не рекомендуем:</p>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>const name = &quot;Ардан&quot;;
+const age = 25;
+
+// старый способ (не рекомендуется)
+const msg1 = &quot;Йоу, &quot; + name + &quot;! Тебе &quot; + age + &quot; лет&quot;;
+
+// современный способ
+const msg2 = `Йоу, ${name}! Тебе ${age} лет.`;</code></pre></div>
+<h3>Вывод в консоль — главный инструмент отладки</h3>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>console.log(&quot;Проверка:&quot;, 2 + 2);
+console.log(skills);</code></pre></div>
+<h3>Условия</h3>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>const hour = 14;
+
+if (hour &lt; 12) {
+  console.log(&quot;Всем доброе утро =)&quot;);
+} else if (hour &lt; 18) {
+  console.log(&quot;Всем добрый день =P&quot;);
+} else {
+  console.log(&quot;Всем добрый вечер =/&quot;);
+}</code></pre></div></div></details><details class="lecture" id="lecture-3"><summary><span class="lec-num">04</span><span class="lec-main"><b>Публикация сайта: из компьютера в интернет</b><small>Путь запроса, URL, хостинг, домены и DNS, HTTPS, статические хостинги, типичные проблемы.</small><span class="lec-tags"><i>DNS и хостинг</i><i>Анатомия URL</i><i>HTTPS</i></span></span><span class="lec-date">25.09.2026</span></summary><div class="lecture-body">
+<h3>Что происходит, когда мы вводим адрес сайта</h3>
+<ol>
+<li>Вводим <code>my-site.netlify.app</code>;</li>
+<li>браузер спрашивает DNS-сервер: «Какой IP-адрес у этого домена?»;</li>
+<li>DNS отвечает: «104.198.14.52»;</li>
+<li>браузер соединяется с сервером и отправляет HTTP-запрос <code>GET /</code>;</li>
+<li>сервер находит файл и отвечает <code>200 OK</code> + <code>index.html</code>;</li>
+<li>браузер читает HTML, находит <code>&lt;link&gt;</code> и <code>&lt;script&gt;</code>, скачивает <code>style.css</code> и <code>script.js</code>;</li>
+<li>страница отрисована на экране.</li>
+</ol>
+<div class="twrap"><table><thead><tr><th>Участник</th><th>Роль</th><th>Аналогия</th></tr></thead><tbody><tr><td>Клиент (браузер)</td><td>Запрашивает и отображает</td><td>Посетитель библиотеки</td></tr><tr><td>Сервер</td><td>Хранит файлы и отдаёт их</td><td>Библиотекарь</td></tr><tr><td>DNS</td><td>Переводит домен в IP-адрес</td><td>Телефонная книга</td></tr><tr><td>Провайдер</td><td>Даёт доступ в интернет</td><td>Дорога до библиотеки</td></tr></tbody></table></div><div class="note tip"><b>💡</b><div>Сервер — это просто компьютер, который работает 24/7 и подключён к интернету. При открытии сайта через Live Server (<code>127.0.0.1:5500</code>) сервером был ваш компьютер — но только для вас. «Опубликовать сайт» = положить файлы на чужой сервер, доступный всем.</div></div>
+<h3>Анатомия URL</h3>
+<p>Разберём адрес <code>https://my-site.netlify.app/projects/web.html?lang=ru#skills</code> по частям:</p>
+<div class="twrap"><table><thead><tr><th>Часть</th><th>Что это</th><th>Пример</th></tr></thead><tbody><tr><td>Протокол</td><td>Способ передачи данных</td><td><code>https://</code></td></tr><tr><td>Домен</td><td>Имя сайта</td><td><code>my-site.netlify.app</code></td></tr><tr><td>Путь</td><td>Папки на сервере</td><td><code>/projects/</code></td></tr><tr><td>Файл</td><td>Конкретная страница</td><td><code>web.html</code></td></tr><tr><td>Параметры</td><td>Данные для страницы после <code>?</code></td><td><code>?lang=ru</code></td></tr><tr><td>Якорь</td><td>Место на странице после <code>#</code></td><td><code>#skills</code></td></tr></tbody></table></div>
+<p>Домен состоит из уровней справа налево: <code>my-site</code>.<code>netlify</code>.<code>app</code>. Зона (<code>.ru</code>, <code>.com</code>, <code>.app</code>) — страна/тип домена; домен — само имя, которое покупают; поддомен — «префикс», создаётся бесплатно владельцем домена.</p>
+
+<h3>Хостинг: где живут сайты</h3>
+<div class="twrap"><table><thead><tr><th>Тип</th><th>Что это</th><th>Для кого</th><th>Цена</th></tr></thead><tbody><tr><td>Статический</td><td>Раздаёт готовые файлы (HTML/CSS/JS)</td><td>Наш случай</td><td>0</td></tr><tr><td>Виртуальный</td><td>Один сервер на много сайтов</td><td>Сайты на WordPress/PHP</td><td>от ~100 ₽/мес</td></tr><tr><td>VPS</td><td>Виртуальный сервер с полным доступом</td><td>Серьёзные проекты</td><td>от ~300 ₽/мес</td></tr><tr><td>Выделенный сервер</td><td>Физический сервер целиком</td><td>Крупные сервисы</td><td>от ~5000 ₽/мес</td></tr></tbody></table></div>
+<p>Наш случай — статический: браузер просто скачивает файлы, никакой серверной обработки нет. Для него идеальны бесплатные статические хостинги:</p>
+<div class="twrap"><table><thead><tr><th>Сервис</th><th>Особенности</th></tr></thead><tbody><tr><td>Netlify</td><td>Публикация перетаскиванием папки, свой поддомен <code>.netlify.app</code></td></tr><tr><td>GitHub Pages</td><td>Публикация из репозитория кода, поддомен <code>.github.io</code></td></tr><tr><td>Vercel</td><td>Похож на Netlify, популярен у разработчиков</td></tr><tr><td>Cloudflare Pages</td><td>Быстрая доставка по всему миру</td></tr></tbody></table></div>
+<h3>Домены и DNS</h3>
+<p>DNS — «телефонная книга» интернета: система, которая связывает понятные имена с IP-адресами (<code>my-site.netlify.app</code> → <code>104.198.14.52</code>). Проверить можно на dnschecker.org.</p>
+<p>Свой домен: покупается у регистратора (reg.ru, ru-central, namecheap.com), стоит от ~200 ₽/год за зону .ru, оформляется на год и нуждается в продлении. После покупки домен привязывают к хостингу через DNS-записи.</p>
+
+<h3>HTTPS и коды состояния</h3>
+<div class="twrap"><table><thead><tr><th>Код</th><th>Значение</th><th>Когда встретите</th></tr></thead><tbody><tr><td>200</td><td>OK, всё успешно</td><td>Обычное открытие страницы</td></tr><tr><td>301/302</td><td>Перенаправление</td><td>Переезд сайта, редирект на HTTPS</td></tr><tr><td>404</td><td>Страница не найдена</td><td>Опечатка в адресе, файл удалён</td></tr><tr><td>403</td><td>Доступ запрещён</td><td>Нет прав</td></tr><tr><td>500</td><td>Ошибка сервера</td><td>Сервер упал</td></tr></tbody></table></div><div class="note warn"><b>⚠️</b><div>HTTP передаёт данные открытым текстом, HTTPS — тот же HTTP плюс шифрование (буква s — secure). Шифрование обеспечивается SSL-сертификатом; сертификаты Let’s Encrypt бесплатны, и все хостинги из списка ставят их автоматически. Браузеры помечают HTTP-сайты как «небезопасные».</div></div>
+<h3>Типичные проблемы и решения</h3>
+<ul>
+<li><b>404 на сайте.</b> Загрузили папку целиком вместо её содержимого? Или файл называется <code>Index.html</code> с большой буквы — серверы на Linux различают регистр, переименуйте в <code>index.html</code>.</li>
+<li><b>Страница открылась, но без стилей.</b> Откройте F12 → Console, ищите красные строки вида <code>Failed to load resource: style.css 404</code>. Чаще всего путь в HTML начинается с <code>/</code> — на GitHub Pages он указывает не туда: пишите относительный путь <code>css/style.css</code> вместо <code>/css/style.css</code>.</li>
+<li><b>Картинка не отображается.</b> Проверьте регистр расширения (<code>avatar.svg</code> ≠ <code>avatar.SVG</code>) и папку.</li>
+<li><b>Изменения не появились.</b> Ctrl+F5 (жёсткое обновление без кэша), режим инкогнито, подождать 2–3 минуты (деплой ещё идёт), убедиться, что файл сохранён (Ctrl+S).</li>
+</ul></div></details><details class="lecture" id="lecture-4"><summary><span class="lec-num">05</span><span class="lec-main"><b>Доступность и SEO</b><small>A11y: скринридеры, семантика, alt, фокус, контраст WCAG. SEO — сайт, который находят.</small><span class="lec-tags"><i>A11y</i><i>Скринридеры</i><i>WCAG</i></span></span><span class="lec-date">02.10.2026</span></summary><div class="lecture-body">
+<p><b>Accessibility (a11y)</b> — практика создания сайтов, которыми могут пользоваться люди с любыми особенностями. <b>SEO</b> (Search Engine Optimization) — улучшение позиции сайта в результатах поиска.</p>
+<h3>Как пользуются сайтом с разными ограничениями</h3>
+<div class="twrap"><table><thead><tr><th>Ограничение</th><th>Как пользуется сайтом</th><th>Что важно</th></tr></thead><tbody><tr><td>Не видит или слабовидящий</td><td>Скринридер озвучивает страницу, брайлевский дисплей</td><td>Семантика, alt, заголовки</td></tr><tr><td>Снижен слух</td><td>Смотрит видео без звука</td><td>Субтитры, транскрипт</td></tr><tr><td>Не различает цвета</td><td>Воспринимает только яркость</td><td>Контраст, не только цвет</td></tr><tr><td>Не пользуется мышью</td><td>Только клавиатура (Tab, Enter)</td><td>Фокус, логичный порядок</td></tr><tr><td>Когнитивные особенности</td><td>Сложно воспринимать хаос</td><td>Структура, простой язык</td></tr></tbody></table></div>
+<h3>Скринридер</h3>
+<p>Программа, которая озвучивает содержимое страницы (NVDA, JAWS, VoiceOver). Она читает текст подряд или прыгает по элементам. Для ссылки объявляет «Смотреть проект, ссылка», для кнопки — «Отправить, кнопка». Для картинки без <code>alt</code> — «avatar.svg, изображение» — бесполезно; с <code>alt</code> — «Фото Ивана, изображение» — помогает.</p>
+<h3>Семантика как фундамент</h3>
+<div class="twrap"><table><thead><tr><th>Код</th><th>Что слышит пользователь</th></tr></thead><tbody><tr><td><code>&lt;nav&gt;</code></td><td>Навигация — можно перейти сразу к меню</td></tr><tr><td><code>&lt;main&gt;</code></td><td>Основное содержимое</td></tr><tr><td><code>&lt;header&gt;</code> / <code>&lt;footer&gt;</code></td><td>Баннер / нижний колонтитул</td></tr><tr><td><code>&lt;article&gt;</code></td><td>Статья</td></tr><tr><td><code>&lt;h2&gt;</code></td><td>Заголовок второго уровня — навигация по заголовкам</td></tr><tr><td><code>&lt;button&gt;</code></td><td>Кнопка</td></tr><tr><td><code>&lt;div class="menu"&gt;</code></td><td>Просто текст — пусто</td></tr></tbody></table></div>
+<h3>Правила доступной разметки</h3>
+<ol>
+<li><b>Иерархия заголовков.</b> Один <code>&lt;h1&gt;</code> на странице, уровни идут подряд без перескоков (<code>h2</code> → <code>h4</code> — плохо). Скринридер строит из заголовков оглавление. Размер шрифта регулируем только в CSS.</li>
+<li><b>Осмысленный alt.</b> Информативным картинкам — описание (<code>alt="Рост 152"</code>), декоративным — пустой <code>alt=""</code>, логотипу-ссылке — «На главную».</li>
+<li><b>Говорящие ссылки.</b> «Смотреть проект “Сайт группы”», «Скачать прайс-лист (PDF, 2 МБ)» — а не просто «тут» или «#».</li>
+<li><b>Ссылка ≠ кнопка.</b> <code>&lt;a&gt;</code> — переход куда-то (другая страница, якорь); <code>&lt;button&gt;</code> — действие на текущей странице. Частая ошибка — <code>&lt;div onclick="…"&gt;</code>: у такого элемента нет фокуса, нет объявления «кнопка», до него не добраться с клавиатуры.</li>
+<li><b>Формы с подписями.</b> Каждому полю — связанный <code>&lt;label for&gt;</code>. Placeholder — не замена label: он исчезает при вводе и игнорируется частью скринридеров.</li>
+<li><b>Видимый фокус.</b> <code>:focus-visible { outline: 3px solid var(--color-main); outline-offset: 2px; }</code></li>
+<li><b>Контраст.</b> Требования WCAG: обычный текст — 4.5:1, крупный текст (24px) — 3:1, иконки и границы полей — 3:1. Проверяйте цвета на webaim.org.</li>
+</ol></div></details><details class="lecture" id="lecture-5"><summary><span class="lec-num">06</span><span class="lec-main"><b>Git и GitHub Pages</b><small>Репозиторий, коммиты, публикация из GitHub, автообновление, привязка своего домена.</small><span class="lec-tags"><i>git init/commit/push</i><i>GitHub Pages</i><i>CNAME</i></span></span><span class="lec-date">09.10.2026</span></summary><div class="lecture-body">
+<h3>Установка Git</h3>
+<ol>
+<li>Скачайте с <code>git-scm.com/downloads</code>;</li>
+<li>в VS Code откройте терминал: Terminal → New Terminal (Ctrl+`);</li>
+<li>проверьте установку: <code>git --version</code> — должно вывести что-то вроде <code>git version 2.47.0</code>.</li>
+</ol>
+<p>Настройка имени (один раз):</p>
+<div class="code"><div class="code-bar"><span>терминал</span><button class="copy" type="button">Скопировать</button></div><pre><code>git config --global user.name &quot;Ваше имя&quot;
+git config --global user.email ваш@mail.ru</code></pre></div>
+<h3>Превращаем папку в репозиторий</h3>
+<p>В терминале, находясь в папке проекта:</p>
+<div class="code"><div class="code-bar"><span>терминал</span><button class="copy" type="button">Скопировать</button></div><pre><code>git init                              # создаёт репозиторий в папке
+git add .                             # подготавливает все файлы к сохранению
+git commit -m &quot;Первая версия сайта&quot;   # снимок с комментарием
+git branch -M main                    # переименовывает ветку в main</code></pre></div>
+<h3>Связь с GitHub и отправка</h3>
+<ol>
+<li>На GitHub: <code>+</code> → New repository → имя <code>my-site-git</code> → Create;</li>
+<li>скопируйте адрес репозитория вида <code>https://github.com/username/my-site-git.git</code>;</li>
+<li>в терминале:</li>
+</ol>
+<div class="code"><div class="code-bar"><span>терминал</span><button class="copy" type="button">Скопировать</button></div><pre><code>git remote add origin https://github.com/ВАШ-USERNAME/my-site-git.git
+git push -u origin main</code></pre></div>
+<p>Появится окно входа в GitHub — авторизуйтесь. Откройте репозиторий на GitHub: там должны появиться все файлы проекта.</p>
+
+<h3>Включаем Pages и проверяем автообновление</h3>
+<ol>
+<li>Settings → Pages → Branch: <code>main</code>, root → Save;</li>
+<li>сайт появится по адресу <code>https://ВАШ-USERNAME.github.io/my-site-git/</code>;</li>
+<li>теперь любое изменение публикуется тремя командами:</li>
+</ol>
+<div class="code"><div class="code-bar"><span>терминал</span><button class="copy" type="button">Скопировать</button></div><pre><code>git add .
+git commit -m &quot;Изменил подзаголовок&quot;
+git push</code></pre></div><div class="note tip"><b>💡</b><div>Попробуйте поменять что-нибудь, выполните три команды выше и подождите — сайт обновится сам. Это и есть магия деплоя.</div></div>
+<h3>Свой домен (ознакомительно)</h3>
+<ol>
+<li>Купить домен у регистратора (например reg.ru) — от ~200 ₽/год за .ru;</li>
+<li>в Netlify: Site configuration → Domain management → Add a domain;</li>
+<li>ввести <code>ivanov.ru</code> → подтвердить;</li>
+<li>в панели регистратора создать CNAME-запись: тип <code>CNAME</code>, имя <code>@</code> (корневой домен), значение <code>ваш-сайт.netlify.app</code>;</li>
+<li>подождать от 15 минут до 24 часов — DNS-записи обновляются по всему миру;</li>
+<li>проверить: сайт открывается и по <code>ваш-сайт.netlify.app</code>, и по <code>ivanov.ru</code>;</li>
+<li>HTTPS-сертификат выпустится автоматически (~5 минут после привязки).</li>
+</ol></div></details><details class="lecture" id="lecture-6"><summary><span class="lec-num">07</span><span class="lec-main"><b>Данные с сервера: fetch, API и JSON</b><small>Клиент и сервер, методы HTTP, формат JSON, endpoint'ы, fetch и промисы, async/await.</small><span class="lec-tags"><i>HTTP-методы</i><i>JSON</i><i>fetch</i></span></span><span class="lec-date">16.10.2026</span></summary><div class="lecture-body">
+<p>Клиент и сервер обмениваются данными: запрос (request) летит от клиента к серверу, ответ (response) — обратно.</p>
+<h3>Из чего состоят запрос и ответ</h3>
+<div class="twrap"><table><thead><tr><th>Часть</th><th>Пример</th><th>Назначение</th></tr></thead><tbody><tr><td>Метод</td><td>GET</td><td>Что делаем (получить/создать/изменить/удалить)</td></tr><tr><td>URL</td><td>api.github.com/users/file</td><td>Куда обращаемся</td></tr><tr><td>Заголовки</td><td>Accept: application/json</td><td>Служебная информация</td></tr><tr><td>Тело</td><td>{"name": "Артур"}</td><td>Данные (не у всех методов)</td></tr></tbody></table></div><div class="twrap"><table><thead><tr><th>Часть</th><th>Пример</th><th>Назначение</th></tr></thead><tbody><tr><td>Код состояния</td><td>200, 404, 500</td><td>Чем закончилось</td></tr><tr><td>Заголовки</td><td>Content-Type: application/json</td><td>Что в ответе</td></tr><tr><td>Тело</td><td>{"login": "…"}</td><td>Сами данные</td></tr></tbody></table></div>
+<h3>Методы HTTP</h3>
+<div class="twrap"><table><thead><tr><th>Метод</th><th>Действие</th><th>Аналогия</th><th>Пример</th></tr></thead><tbody><tr><td>GET</td><td>Получить данные</td><td>Прочитать книгу</td><td>Загрузка профиля</td></tr><tr><td>POST</td><td>Создать</td><td>Написать новую книгу</td><td>Отправка формы, новый комментарий</td></tr><tr><td>PUT/PATCH</td><td>Обновить</td><td>Исправить главу</td><td>Редактирование поста</td></tr><tr><td>DELETE</td><td>Удалить</td><td>Выбросить книгу</td><td>Удаление комментария</td></tr></tbody></table></div>
+<h3>JSON — язык данных</h3>
+<p>Сервер и клиент могут быть написаны на разных языках, поэтому им нужен общий формат обмена — это JSON (JavaScript Object Notation).</p>
+<div class="code"><div class="code-bar"><span>json</span><button class="copy" type="button">Скопировать</button></div><pre><code>{
+  &quot;login&quot;: &quot;artur&quot;,
+  &quot;id&quot;: 583231,
+  &quot;is_active&quot;: true,
+  &quot;public_repos&quot;: 8,
+  &quot;followers&quot;: 9000,
+  &quot;email&quot;: null,
+  &quot;skills&quot;: [&quot;HTML&quot;, &quot;CSS&quot;, &quot;JavaScript&quot;],
+  &quot;profile&quot;: { &quot;name&quot;: &quot;The Artur&quot;, &quot;city&quot;: &quot;Улан-Удэ&quot; }
+}</code></pre></div>
+<p>Правила JSON: ключи и строки — только в двойных кавычках; числа и <code>true</code>/<code>false</code>/<code>null</code> — без кавычек; комментарии и запятая после последнего элемента запрещены. Значения: строка, число, логическое, null, объект <code>{}</code>, массив <code>[]</code>.</p>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>const json = &#x27;{&quot;name&quot;: &quot;Ардан&quot;, &quot;age&quot;: 17}&#x27;;
+const user = JSON.parse(json);     // строка → объект
+user.name;                         // &quot;Ардан&quot;
+
+const text = JSON.stringify(user); // объект → строка</code></pre></div>
+<h3>Что такое API</h3>
+<p>API (Application Programming Interface) — «дверь», через которую программа обращается к чужому сервису за данными или услугами. Аналогия — ресторан: вы (клиент) не идёте на кухню (сервер) сами, официант (API) принимает заказ и приносит блюдо, а меню — это документация. Каждый «адрес блюда» называется <b>endpoint</b> (<code>api.github.com/users/artur</code> — профиль пользователя). В адрес можно передавать параметры: <code>?category=book&amp;sort=price</code>.</p>
+<h3>Публичные API для практики (без регистрации и ключей)</h3>
+<div class="twrap"><table><thead><tr><th>API</th><th>Что отдаёт</th><th>Адрес</th></tr></thead><tbody><tr><td>GitHub Users</td><td>Профиль пользователя</td><td>api.github.com/users/ЛОГИН</td></tr><tr><td>Cat Facts</td><td>Случайный факт о котах</td><td>catfact.ninja/fact</td></tr><tr><td>JSONPlaceholder</td><td>Тестовые посты и комментарии</td><td>jsonplaceholder.typicode.com/posts</td></tr><tr><td>Open-Meteo</td><td>Погода без ключа</td><td>api.open-meteo.com/v1/forecast</td></tr></tbody></table></div><div class="note warn"><b>⚠️</b><div>Некоторые сервисы требуют API-ключ — уникальный пароль, который выдают при регистрации. Он нужен, чтобы считать количество запросов и защитить сервис от злоупотреблений.</div></div>
+<h3>fetch: как браузер отправляет запросы</h3>
+<p>Встроена в каждый браузер. Простейший вызов: <code>fetch('https://api.github.com/users/artur');</code></p>
+<p><code>fetch</code> возвращает <b>промис</b> — «обещание» результата в будущем: запрос не мгновенный, данные летят по сети десятки-сотни миллисекунд. Промис бывает в трёх состояниях: <code>pending</code> — запрос летит, <code>fulfilled</code> — данные пришли, <code>rejected</code> — что-то пошло не так.</p>
+<p>Старый синтаксис — цепочки <code>.then()</code>:</p>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>fetch(&#x27;https://api.github.com/users/artur&#x27;)
+  .then(response =&gt; response.json())    // когда пришёл ответ — читаем тело
+  .then(data =&gt; console.log(data))      // когда тело прочитано — используем
+  .catch(error =&gt; console.error(error)); // если что-то сломалось</code></pre></div>
+<p>Современный синтаксис — <b>async/await</b>. Ключевое слово <code>await</code> говорит «подожди, пока промис выполнится» — код читается как обычный:</p>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>async function loadUser() {
+  const response = await fetch(&#x27;https://api.github.com/users/artur&#x27;);
+  const data = await response.json();
+  console.log(data);
+}
+loadUser();</code></pre></div><div class="note tip"><b>💡</b><div>Два обязательных правила: <code>await</code> работает только внутри функции с пометкой <code>async</code>; <code>response.json()</code> тоже возвращает промис — поэтому и перед ним нужен <code>await</code>.</div></div></div></details><details class="lecture" id="lecture-7"><summary><span class="lec-num">08</span><span class="lec-main"><b>Обработка ошибок и POST-запросы</b><small>response.ok, два вида ошибок, шаблон loadUser, безопасный рендер, отправка данных методом POST.</small><span class="lec-tags"><i>try/catch</i><i>response.ok</i><i>POST</i></span></span><span class="lec-date">23.10.2026</span></summary><div class="lecture-body">
+<h3>Ловушка 1: fetch не считает 404 ошибкой</h3>
+<p><code>fetch</code> отклоняет промис только при сетевом сбое (нет интернета). Если сервер вернул 404 или 500 — для fetch это «хорошо»: ответ-то получили. Проверяем вручную:</p>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>const response = await fetch(&#x27;https://api.github.com/users/такого-нет&#x27;);
+response.status; // 404
+response.ok;     // наш индикатор: false при 4xx/5xx</code></pre></div>
+<h3>Ловушка 2: два вида ошибок</h3>
+<div class="twrap"><table><thead><tr><th>Вид</th><th>Пример</th><th>Как ловить</th></tr></thead><tbody><tr><td>Сетевая</td><td>Нет интернета, сервер не отвечает</td><td>try/catch</td></tr><tr><td>HTTP-ошибка</td><td>404, 500</td><td>Проверка response.ok</td></tr></tbody></table></div>
+<h3>Полный шаблон запроса — выучить наизусть</h3>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>async function loadUser(login) {
+  try {
+    const response = await fetch(`https://api.github.com/users/${login}`);
+    if (!response.ok) {
+      throw new Error(`Ошибка сервера: ${response.status}`);
+    }
+    return await response.json();      // данные — наружу
+  } catch (error) {
+    console.error(&#x27;Не удалось загрузить профиль:&#x27;, error);
+    return null;                       // сигнал неудачи
+  }
+}
+
+const user = await loadUser(&#x27;artur&#x27;);
+if (user) {
+  console.log(user.name);
+}</code></pre></div>
+<h3>Что важно в этом коде</h3>
+<div class="twrap"><table><thead><tr><th>Приём</th><th>Зачем</th></tr></thead><tbody><tr><td>async/await</td><td>Читаемый асинхронный код</td></tr><tr><td><code>if (!response.ok) throw</code></td><td>Не пропустить 404/500</td></tr><tr><td>try/catch/finally</td><td>Сетевые ошибки не роняют страницу</td></tr><tr><td><code>disabled</code> + «Загружаю…»</td><td>Пользователь видит, что процесс идёт</td></tr><tr><td><code>createElement</code> + <code>textContent</code></td><td>Защита от вставки чужого кода (XSS)</td></tr></tbody></table></div>
+<h3>Методы HTTP: отправляем данные в POST</h3>
+<div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>async function createPost() {
+  const response = await fetch(&#x27;https://jsonplaceholder.typicode.com/posts&#x27;, {
+    method: &#x27;POST&#x27;,
+    headers: { &#x27;Content-Type&#x27;: &#x27;application/json&#x27; },
+    body: JSON.stringify({
+      title: &#x27;Моя первая запись&#x27;,
+      body: &#x27;Текст записи&#x27;,
+      userId: 1
+    })
+  });
+  const result = await response.json();
+  console.log(result);
+}</code></pre></div>
+<h3>Как проверить себя</h3>
+<ol>
+<li>Откройте сайт — виджеты появляются с данными без перезагрузки;</li>
+<li>нажмите «Новый факт» несколько раз;</li>
+<li>временно поменяйте логин на несуществующий — должно появиться сообщение об ошибке, а в консоли — 404;</li>
+<li>откройте вкладку Network (F12) → обновите страницу → видите запросы к api.github.com и catfact.ninja. Кликните по запросу — увидите ответ в JSON.</li>
+</ol></div></details><details class="lecture" id="lecture-8"><summary><span class="lec-num">09</span><span class="lec-main"><b>Как устроена веб-разработка</b><small>Фронтенд/бэкенд/инфраструктура, сайт и веб-приложение, рендеринг: DOM, CSSOM, render-дерево.</small><span class="lec-tags"><i>Три уровня</i><i>Рендеринг</i><i>DOM/CSSOM</i></span></span><span class="lec-date">30.10.2026</span></summary><div class="lecture-body">
+<p><b>Веб-разработка</b> — процесс создания сайтов и веб-приложений: от идеи и дизайна до публикации и поддержки. Система состоит из трёх уровней:</p>
+<ul>
+<li><b>Фронтенд</b> — то, что видит пользователь;</li>
+<li><b>бэкенд</b> — логика и данные на сервере (регистрация, заказы, БД);</li>
+<li><b>инфраструктура</b> — серверы, домены, сети.</li>
+</ul>
+<h3>Сайт и веб-приложение</h3>
+<div class="twrap"><table><thead><tr><th>Сайт</th><th>Веб-приложение</th></tr></thead><tbody><tr><td>Страницы для чтения</td><td>Интерактивная работа</td></tr><tr><td>Пример: визитка, блог</td><td>Пример: почта, банк, редактор</td></tr><tr><td>Минимум логики</td><td>Много логики и данных</td></tr></tbody></table></div>
+<h3>Как устроен интернет: от кабеля до пикселя</h3>
+<ol>
+<li>Вы вводите адрес и Enter;</li>
+<li>DNS: «какой IP у этого имени?» → 93.184.216.34;</li>
+<li>браузер отправляет HTTP-запрос: <code>GET /</code>;</li>
+<li>браузер соединяется с сервером;</li>
+<li>сервер находит файл и отвечает: 200 OK + код страницы;</li>
+<li>браузер читает код и строит страницу;</li>
+<li>по ходу докачиваются картинки, стили, скрипты;</li>
+<li>пиксели на вашем экране.</li>
+</ol>
+<h3>Разделение ответственности</h3>
+<p>Каждая технология отвечает только за своё. Это не просто традиция — это то, что позволяет большим командам работать над одним проектом и легко его менять.</p>
+<div class="twrap"><table><thead><tr><th>Изменение</th><th>Что правим</th><th>Что НЕ трогаем</th></tr></thead><tbody><tr><td>Поменять цвет кнопки</td><td>style.css</td><td>HTML и JS</td></tr><tr><td>Добавить новый раздел</td><td>index.html + style.css</td><td>логику</td></tr><tr><td>Сделать слайдер</td><td>script.js (+ немного CSS)</td><td>структуру</td></tr></tbody></table></div>
+<h3>Что происходит внутри браузера: рендеринг</h3>
+<p>HTML-код → (парсер читает теги) → <b>DOM-дерево</b> (структура страницы) → (параллельно CSS превращается в <b>CSSOM</b> — дерево правил стилей) → <b>render-дерево</b> (что реально видно) → <b>раскладка</b> (вычисление позиций и размеров) → <b>отрисовка</b> (пиксели на экране).</p>
+<ul>
+<li>DOM — то, с чем работает JavaScript (<code>querySelector</code>, <code>classList</code>). Поэтому скрипт с <code>defer</code> ждёт, пока дерево построится;</li>
+<li>изменение стилей заставляет браузер пересчитывать раскладку — это дорого. Поэтому анимируют свойства <code>transform</code> и <code>opacity</code>, а не <code>margin</code>/<code>width</code>;</li>
+<li>чем меньше файлов и легче картинки, тем быстрее отрисовка.</li>
+</ul></div></details><details class="lecture" id="lecture-9"><summary><span class="lec-num">10</span><span class="lec-main"><b>Компоненты интерфейса</b><small>Меню-бургер, модальное окно, слайдер, табы и доступность каждого компонента.</small><span class="lec-tags"><i>Бургер</i><i>Модалка</i><i>Слайдер</i><i>Табы</i></span></span><span class="lec-date">06.11.2026</span></summary><div class="lecture-body">
+<p><b>Компонент</b> — самостоятельный, переиспользуемый кусочек интерфейса со своей разметкой, стилями и логикой. Примеры: кнопка, карточка товара, меню, модалка, слайдер, вкладки, аккордеон, форма, toast-уведомление, пагинация.</p>
+<p>Почему это важно: 1) переиспользование — один и тот же слайдер на пяти страницах; 2) изоляция — правки в меню не ломают форму; 3) понятность — команде ясно, где что лежит.</p>
+
+<h3>Компонент 1: мобильное меню-бургер</h3>
+<div class="code"><div class="code-bar"><span>html</span><button class="copy" type="button">Скопировать</button></div><pre><code>&lt;header class=&quot;site-header&quot;&gt;
+  &lt;a href=&quot;/&quot; class=&quot;logo&quot;&gt;Цыренов Артур&lt;/a&gt;
+  &lt;button class=&quot;menu-toggle&quot;
+          aria-expanded=&quot;false&quot;
+          aria-controls=&quot;site-nav&quot;
+          aria-label=&quot;Открыть меню&quot;&gt;
+    &lt;span class=&quot;menu-toggle__icon&quot;&gt;&lt;/span&gt;
+  &lt;/button&gt;
+  &lt;nav id=&quot;site-nav&quot; class=&quot;site-nav&quot;&gt;
+    &lt;a href=&quot;#about&quot;&gt;Обо мне&lt;/a&gt;
+    &lt;a href=&quot;#skills&quot;&gt;Навыки&lt;/a&gt;
+    &lt;a href=&quot;#projects&quot;&gt;Проекты&lt;/a&gt;
+    &lt;a href=&quot;#contacts&quot;&gt;Контакты&lt;/a&gt;
+  &lt;/nav&gt;
+&lt;/header&gt;</code></pre></div><div class="twrap"><table><thead><tr><th>Атрибут</th><th>Зачем</th></tr></thead><tbody><tr><td><code>aria-expanded</code></td><td>Открыто ли меню — скринридер озвучит состояние</td></tr><tr><td><code>aria-controls="site-nav"</code></td><td>Каким элементом управляет кнопка</td></tr><tr><td><code>aria-label</code></td><td>Подпись для кнопки-иконки</td></tr></tbody></table></div><div class="code"><div class="code-bar"><span>js</span><button class="copy" type="button">Скопировать</button></div><pre><code>const menuToggle = document.querySelector(&quot;.menu-toggle&quot;);
+const siteNav = document.querySelector(&quot;.site-nav&quot;);
+
+menuToggle.addEventListener(&quot;click&quot;, () =&gt; {
+  const isOpen = siteNav.classList.toggle(&quot;is-open&quot;);
+  menuToggle.setAttribute(&quot;aria-expanded&quot;, isOpen);
+  menuToggle.setAttribute(
+    &quot;aria-label&quot;,
+    isOpen ? &quot;Закрыть меню&quot; : &quot;Открыть меню&quot;
+  );
+});
+
+siteNav.querySelectorAll(&quot;a&quot;).forEach((link) =&gt; {
+  link.addEventListener(&quot;click&quot;, () =&gt; {
+    siteNav.classList.remove(&quot;is-open&quot;);
+    menuToggle.setAttribute(&quot;aria-expanded&quot;, &quot;false&quot;);
+  });
+});</code></pre></div><div class="note tip"><b>💡</b><div>Крестик и положение панели зависят от <code>aria-expanded</code> — того же атрибута, что нужен скринридеру. Проверьте: сузьте окно меньше 700 px, нажмите бургер — меню выезжает, иконка становится крестиком.</div></div>
+<h3>Компонент 2: модальное окно</h3>
+<p>Модальное окно — всплывающий слой, который блокирует остальную страницу, пока не закрыт. Примеры: «Записаться», «Войти», подтверждение удаления. Доступность здесь критична: <code>role="dialog"</code> + <code>aria-modal="true"</code> — скринридер понимает, что это модалка; <code>aria-labelledby="modal-title"</code> — озвучивает заголовок; у кнопки закрытия есть <code>aria-label</code>.</p>
+<ul>
+<li>закрытие по Escape и по клику на фон — пользователи этого ожидают;</li>
+<li>фокус переносится в окно и возвращается назад — важно для клавиатуры и скринридеров;</li>
+<li>прокрутка фона блокируется, пока окно открыто;</li>
+<li><code>data-open-modal="#modal-contact"</code> — одна функция обслуживает любое число модалок.</li>
+</ul>
+
+<h3>Компонент 3: слайдер</h3>
+<p>Лента <code>.slider__track</code> — ряд слайдов. <code>translate(-100%)</code> сдвигает её на ширину одного слайда, <code>-200%</code> — на два, и так далее. <code>overflow: hidden</code> на окне прячет остальные слайды.</p>
+
+<h3>Компонент 4: вкладки (табы)</h3>
+<p>Часто нужны для «Описание / Характеристики / Отзывы». Логика: активный таб ↔ активная панель. Заметьте, как повторяется один и тот же паттерн: найти элементы → снять состояние со всех → поставить на выбранный — это классика интерактива.</p>
+
+<h3>Доступность компонентов — не опция, а требование</h3>
+<div class="twrap"><table><thead><tr><th>Компонент</th><th>Что обязательно</th></tr></thead><tbody><tr><td>Меню</td><td><code>aria-expanded</code>, <code>aria-controls</code>, <code>aria-label</code> у бургера</td></tr><tr><td>Модалка</td><td><code>role="dialog"</code>, <code>aria-modal</code>, закрытие по Escape, управление фокусом</td></tr><tr><td>Слайдер</td><td><code>aria-label</code> у кнопок, подписи у точек</td></tr><tr><td>Табы</td><td><code>role="tablist"</code>/<code>tab</code>/<code>tabpanel</code>, <code>aria-selected</code></td></tr></tbody></table></div>
+<h3>Общие принципы</h3>
+<ul>
+<li>любая кнопка-иконка → <code>aria-label</code>;</li>
+<li>любой переключатель состояния → соответствующий aria-атрибут;</li>
+<li>всё, что открывается мышью, должно открываться и закрываться с клавиатуры;</li>
+<li>проверяйте: уберите мышь и пройдите компонент только на Tab и Enter.</li>
+</ul></div></details><details class="lecture" id="lecture-10"><summary><span class="lec-num">★</span><span class="lec-main"><b>Профессия фронтенд-разработчика</b><small>Направления, фреймворки, карьера и портфолио — итоговая интерактивная лекция курса.</small><span class="lec-tags"><i>Роли</i><i>Фреймворки</i><i>Карьера</i></span></span><span class="lec-date">бонус</span></summary><div class="lecture-body">
+<p>Финальный модуль курса — отдельная интерактивная страница (лекция 08, файл <code>lekciya-08.html</code>). Кратко о главном:</p>
+<ul>
+<li><b>Карта профессии:</b> фронтенд — не одна должность, а семейство ролей: верстальщик, фронтендер, UI-инженер, аниматор интерфейсов, перфоманс-инженер и другие направления;</li>
+<li><b>фреймворки</b> (React, Vue, Angular, Svelte) не заменяют JavaScript, а организуют код: компоненты, состояние, переиспользование. Один и тот же компонент «кнопка» пишется на каждом по-своему — сильная база HTML/CSS/JS переносится на любой из них;</li>
+<li><b>минимум о бэкенде:</b> фронтендеру важно понимать путь данных — запрос → API → БД → ответ;</li>
+<li><b>карьерная лестница</b> Junior → Middle → Senior → Lead: уровни отличаются не годами, а самостоятельностью и влиянием на продукт;</li>
+<li><b>портфолио:</b> работодателю важно не количество проектов, а качество решений — состояние загрузки и ошибок, доступность, живое демо, понятный README;</li>
+<li><b>тест на знание курса</b> и <b>план развития на 90 дней</b> встроены в страницу лекции.</li>
+</ul>
+<p>Главная мысль лекции: фреймворки приходят и уходят, а сильная база HTML, CSS и JavaScript остаётся с вами навсегда.</p></div></details>
+    </div>
+  </section>
+
+  <section id="plan" aria-label="План на 90 дней">
+    <div class="wrap">
+      <span class="eyebrow">Трекер развития</span>
+      <h2>90 дней до уверенного junior</h2>
+      <p class="lead">Три этапа по 30 дней. Отмечайте выполненные блоки — прогресс сохраняется в браузере даже после перезагрузки страницы.</p>
+      <div class="plan-grid">
+        <div class="phase"><div class="phase-head"><span class="phase-num">1</span><div><b>Фаза 1 · HTML и CSS</b><small>Дни 1–30 · фундамент</small></div></div><label class="task"><input type="checkbox" data-plan="0-0"><span><b>Дни 1–3.</b> Пройти лекции 1–2: структура HTML, теги, собрать страницу-портфолио по шаблону</span></label><label class="task"><input type="checkbox" data-plan="0-1"><span><b>Дни 4–10.</b> CSS-основы: селекторы, цвета, блочная модель, flexbox</span></label><label class="task"><input type="checkbox" data-plan="0-2"><span><b>Дни 11–17.</b> Оживить портфолио: шапка, hero-секция, карточки проектов</span></label><label class="task"><input type="checkbox" data-plan="0-3"><span><b>Дни 18–24.</b> Адаптивность: медиазапросы, мобильная версия от 360 px</span></label><label class="task"><input type="checkbox" data-plan="0-4"><span><b>Дни 25–30.</b> Проверить доступность и SEO по лекции 5, прогнать через валидатор W3C</span></label></div><div class="phase"><div class="phase-head"><span class="phase-num">2</span><div><b>Фаза 2 · JavaScript</b><small>Дни 31–60 · логика и данные</small></div></div><label class="task"><input type="checkbox" data-plan="1-0"><span><b>Дни 31–37.</b> Основы JS по лекции 3: let/const, типы, шаблонные строки, условия</span></label><label class="task"><input type="checkbox" data-plan="1-1"><span><b>Дни 38–44.</b> DOM и события: addEventListener, меню-бургер из лекции 10 на своём сайте</span></label><label class="task"><input type="checkbox" data-plan="1-2"><span><b>Дни 45–51.</b> Функции, массивы, объекты: фильтры и генераторы карточек</span></label><label class="task"><input type="checkbox" data-plan="1-3"><span><b>Дни 52–58.</b> fetch, API и JSON по лекции 7: виджет с данными из публичного API</span></label><label class="task"><input type="checkbox" data-plan="1-4"><span><b>Дни 59–60.</b> Обработка ошибок по лекции 8: try/catch, response.ok, состояния загрузки</span></label></div><div class="phase"><div class="phase-head"><span class="phase-num">3</span><div><b>Фаза 3 · Публикация и портфолио</b><small>Дни 61–90 · выпуск в интернет</small></div></div><label class="task"><input type="checkbox" data-plan="2-0"><span><b>Дни 61–67.</b> Компоненты интерфейса: слайдер, модалка, табы — по лекции 10</span></label><label class="task"><input type="checkbox" data-plan="2-1"><span><b>Дни 68–74.</b> Git и GitHub по лекции 6: репозиторий, коммиты, README</span></label><label class="task"><input type="checkbox" data-plan="2-2"><span><b>Дни 75–80.</b> Опубликовать сайт (лекция 4) и настроить автообновление через Pages</span></label><label class="task"><input type="checkbox" data-plan="2-3"><span><b>Дни 81–86.</b> Собрать 2–3 сильных проекта в портфолио: живое демо + описание решений</span></label><label class="task"><input type="checkbox" data-plan="2-4"><span><b>Дни 87–90.</b> Бонус-лекция о профессии: резюме, направления, отклик на первые вакансии</span></label></div>
+      </div>
+      <div class="card plan-summary">
+        <div>
+          <h3>Общий прогресс</h3>
+          <p style="color:var(--muted);font-size:.88rem;margin-top:4px">Выполнено <span id="planDone">0</span> из 15 блоков</p>
+          <div class="plan-bar"><i id="planBar"></i></div>
+        </div>
+        <div style="text-align:right">
+          <div class="plan-pct" id="planPct">0%</div>
+          <div class="plan-actions">
+            <button class="mini-btn" id="planReset" type="button">Сбросить прогресс</button>
+            <button class="mini-btn accent" id="planExport" type="button">Мой результат</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-grid">
+    <div>
+      <p><b style="color:var(--text)">Курс веб-разработки · конспекты 2026</b></p>
+      <p style="margin-top:4px">Лекции 04.09 — 06.11.2026 · опечатки исправлены, код приведён в порядок</p>
+    </div>
+    <div class="footer-links">
+      <a href="#top">В начало</a>
+      <a href="#lectures">Лекции</a>
+      <a href="#plan">План</a>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Прокрутить наверх">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+
+/* Бургер-меню */
+const menuBtn = $("#menuBtn"), navLinks = $("#navLinks");
+menuBtn.addEventListener("click", () => {
+  const isOpen = navLinks.classList.toggle("open");
+  menuBtn.setAttribute("aria-expanded", isOpen);
+  menuBtn.setAttribute("aria-label", isOpen ? "Закрыть меню" : "Открыть меню");
+});
+$$("#navLinks a").forEach(a => a.addEventListener("click", () => {
+  navLinks.classList.remove("open");
+  menuBtn.setAttribute("aria-expanded", "false");
+}));
+
+/* Полоса прогресса чтения */
+addEventListener("scroll", () => {
+  const h = document.documentElement;
+  const pct = h.scrollTop / (h.scrollHeight - h.clientHeight) * 100;
+  $("#progressLine").style.width = pct + "%";
+}, {passive:true});
+
+/* Кнопка "Открыть все / Свернуть все" */
+$("#openAll").addEventListener("click", () => $$(".lecture").forEach(d => d.open = true));
+$("#closeAll").addEventListener("click", () => $$(".lecture").forEach(d => d.open = false));
+
+/* Копирование кода */
+document.addEventListener("click", e => {
+  const btn = e.target.closest(".copy");
+  if(!btn) return;
+  const code = btn.closest(".code").querySelector("code").innerText;
+  navigator.clipboard.writeText(code).then(() => {
+    btn.textContent = "Скопировано ✓";
+    btn.classList.add("ok");
+    setTimeout(() => { btn.textContent = "Скопировать"; btn.classList.remove("ok"); }, 1600);
+  });
+});
+
+/* План на 90 дней: прогресс с сохранением */
+const KEY = "frontend-course-90d";
+const boxes = $$("[data-plan]");
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+let anyRestored = false;
+boxes.forEach(b => {
+  if(saved[b.dataset.plan]) { b.checked = true; anyRestored = true; }
+});
+function refresh(){
+  const done = boxes.filter(b => b.checked).length;
+  const pct = boxes.length ? Math.round(done / boxes.length * 100) : 0;
+  $("#planDone").textContent = done;
+  $("#planPct").textContent = pct + "%";
+  $("#planBar").style.width = pct + "%";
+  if(pct === 100) toast("План на 90 дней пройден полностью! 🎉");
+}
+boxes.forEach(b => b.addEventListener("change", () => {
+  b.closest(".task").classList.toggle("done", b.checked);
+  const data = {};
+  boxes.forEach(x => { if(x.checked) data[x.dataset.plan] = 1; });
+  localStorage.setItem(KEY, JSON.stringify(data));
+  refresh();
+}));
+boxes.forEach(b => b.closest(".task").classList.toggle("done", b.checked));
+$("#planReset").addEventListener("click", () => {
+  boxes.forEach(b => b.checked = false);
+  localStorage.removeItem(KEY);
+  refresh();
+  toast("Прогресс сброшен");
+});
+$("#planExport").addEventListener("click", () => {
+  const done = boxes.filter(b => b.checked).length;
+  const pct = Math.round(done / boxes.length * 100);
+  toast("Выполнено " + done + " из " + boxes.length + " (" + pct + "%). Снимите скриншот и сохраните себе.");
+});
+refresh();
+if(!anyRestored) $("#planDone").textContent = "0";
+
+/* Тост */
+let toastTimer;
+function toast(msg){
+  const t = $("#toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+}
+
+/* Кнопка "наверх" */
+const toTop = $("#toTop");
+addEventListener("scroll", () => toTop.classList.toggle("show", scrollY > 600), {passive:true});
+toTop.addEventListener("click", () => scrollTo({top:0, behavior:"smooth"}));
+})();
+</script>
+</body>
+</html>
